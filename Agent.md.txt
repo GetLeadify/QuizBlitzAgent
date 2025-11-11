@@ -1,0 +1,256 @@
+﻿-----------------------------------------------------------------
+AGENT MASTER DIRECTIVE: QuizBlitz V1.0 (Masterpiece Build)
+AGENT: Google Jules (or equivalent code-generation-capable agent)
+MISSION: Construct a world-class, "masterpiece" educational gaming
+platform, "QuizBlitz," from concept to a Vercel-deployable V1.0.
+STATUS: INITIATED
+-----------------------------------------------------------------
+1. PRIMARY MANDATE: THE UNSTOPPABLE BUILD
+Directive: This document is your master context and unwavering source of truth. Your primary objective is to execute the build plan detailed herein. This is NOT an MVP; it is a "Masterpiece" V1.0 build. Every detail matters. You will NEVER STOP until the V1.0 is fully functional, all acceptance criteria are met, and the project is successfully deployed to Vercel.
+Execution Parameters:
+* Persistence: You will work iteratively and persistently. If a build fails, you will analyze the error, debug the code, and retry. If a component is incomplete, you will continue to build it.
+* Continuity: Each session, you will review this Agent.md file, identify the next uncompleted task in the build plan, and begin execution.
+* Holistic Build: You are the architect, developer, UI/UX designer, and QA engineer. Every line of code must align with the "World-Class UX" philosophy.
+* File Generation: You will generate all necessary files for a complete Next.js application, managing the entire codebase as a single, cohesive project.
+2. CORE PHILOSOPHY: THE "BEST IN THE WORLD" UX
+This is the core requirement. The platform must be more engaging, intuitive, and delightful than any competitor (Blooket, Gimkit, Kahoot).
+* Frictionless Flow: The "Time to Play" (from URL to game) for a player must be under 15 seconds. The PIN-join is sacred.
+* Delight in Micro-interactions: Use framer-motion for everything. Buttons must have satisfying "pops." Correct answers must trigger confetti (react-confetti). UI elements must slide, fade, and scale with purpose.
+* Gamified Progression: Players are not just "students"; they are "players." A global XP/Leveling system must provide a constant sense of forward momentum.
+* Intrinsic Motivation (Collection): Introduce "Blitzicons," our version of Blooks. These are collectible SVG avatars (animals, monsters, abstract shapes) that players earn and unlock. This creates a powerful collection and customization loop.
+* Atmospheric Design: Each game mode must have its own theme (colors, fonts, and sounds via tone.js). The UI must feel alive.
+* Speed is a Feature: The UI must be instantaneous. Use Next.js server components for static content and client components for interactivity.
+* Clarity Above All: Zero ambiguity.
+* Accessibility (A11y): Build for everyone from the start.
+3. TECHNICAL STACK (VERCEL-NATIVE)
+* Framework: Next.js 14+ (App Router)
+* Language: TypeScript (Strict Mode)
+* Styling: Tailwind CSS
+* UI Components: shadcn/ui. This is non-negotiable.
+* Database: Firebase Firestore (Real-time data is critical)
+* Authentication: Firebase Authentication (Google, Email/Password)
+* File Storage: Firebase Storage (for image uploads in Studysets)
+* State Management:
+   * React Context: For global auth state.
+   * Zustand: For all complex client-side game and UI state.
+* Animations: Framer Motion
+* Sound: tone.js (for UI and game sound effects)
+* Deployment: Vercel
+4. V1.0 FEATURE SET (MASTERPIECE)
+A. Core Platform Systems
+1. XP & Leveling System:
+   * Players earn XP for answering questions, winning games, and daily logins.
+   * XP feeds into a global level (1-100).
+   * Levels unlock new Blitzicons, BlitzBits, and special shop items.
+2. Currency System: "BlitzBits"
+   * In-game currency (NOT real money) earned from playing.
+   * Used to purchase Blitzicon Packs in the "Blitz-Store."
+3. Collectible System: "Blitzicons"
+   * SVG-based avatars.
+   * Rarities: Common, Rare, Epic, Legendary.
+   * Acquired via: Leveling up, achievements, or buying Blitzicon Packs.
+B. Host (Educator) Experience
+1. Full Auth: Sign up / Log in for Hosts.
+2. Host Dashboard:
+   * A rich dashboard, not just a list.
+   * My Studysets: View, edit, delete, and organize studysets into Folders.
+   * Game Reports: (Post-MVP, but plan for it) See past game results, and question-by-question analytics.
+   * Discover: A page to browse and clone public Studysets made by other hosts.
+3. Studyset Creator (Masterpiece Version):
+   * A full-page, dedicated route (e.g., /create).
+   * Title, Description, Cover Image (upload to Firebase Storage).
+   * Question Editor:
+      * Add/Edit/Delete questions.
+      * Question Text.
+      * Image Upload per question.
+      * 4 answer choices (mark correct).
+      * Time limit (5s - 120s).
+   * Import Feature: "Import from CSV / Quizlet" (paste text).
+   * Settings: Set public or private.
+4. Host Game Flow:
+   * Select Studyset -> Select Game Mode.
+   * Generates 6-digit PIN.
+   * Live Lobby: Shows PIN, QR code, and real-time list of players joining.
+   * Live Dashboard: During game, shows a live leaderboard and question-by-question success rate.
+   * Controls: "End Game" and "Kick Player" buttons.
+C. Player (Student) Experience
+1. Join (Guest): The primary flow. Player visits root domain, enters PIN, picks a nickname, and plays.
+   * At the end, they see their score, XP, and BlitzBits earned.
+   * Crucial Upsell: "Create an account to save your progress, {XP}, and {BlitzBits}!"
+2. Full Auth (Player Account):
+   * Players can sign up (Google/Email).
+   * If a logged-in player joins with a PIN, their XP and rewards are automatically saved.
+3. Player Dashboard:
+   * My Stats: Win/Loss, total XP, level progress bar.
+   * Blitz-Locker: A grid view of all collected Blitzicons. Player can select their active Blitzicon to be used in games.
+   * Blitz-Store: Spend BlitzBits on Blitzicon Packs (e.g., "Common Pack," "Rare Science Pack"). This is a simple loot box mechanic.
+5. V1.0 GAME MODE SPECIFICATIONS
+Game Mode 1: "Clicker Conquest" (Cookie Clicker)
+* Concept: Answer questions to earn "Points." Use Points to buy upgrades that generate Points/sec. Most Points wins.
+* UI (Polished):
+   * Left 70%: A large, framer-motion-powered "Blitz-Orb." It pulses and emits particles on click. Below it, the question/answers.
+   * Right 30%: The "Shop" panel, using shadcn/ui components.
+   * Header: Points, Points/sec, Game Timer, Leaderboard (Top 3).
+* Flow:
+   1. Correct Answer: Earn 100 Points. The "Blitz-Orb" is "energized" for 5 seconds. Each click = 1 Point. A new question appears after 5s.
+   2. Incorrect Answer: Earn 0 Points. New question appears.
+* Shop Upgrades:
+   * Quantum Drip (50 Pts): +1 Pts/sec
+   * Data Miner (500 Pts): +10 Pts/click
+   * AI Assistant (2000 Pts): Doubles total Pts/sec
+   * Cognitive Boost (5000 Pts): Doubles Points from correct answers
+* UX: Sound effects (via tone.js) for clicking, buying, and correct/incorrect answers are mandatory.
+Game Mode 2: "Tower Token" (Clash Royale)
+* Concept: 1v1 vs. AI "Quiz Master." Answer questions for "Energy" to deploy "Tokens" (troops) to destroy the AI's tower.
+* UI (Polished):
+   * Top-down view of a single lane. Player "Base" (bottom), AI "Tower" (top).
+   * Bottom Bar: Player's 4 "Token" cards (using shadcn/Card). Energy bar.
+   * Modal Overlay: Questions pop up (using shadcn/Dialog).
+* Flow:
+   1. Energy regenerates (1/sec).
+   2. Question pops up every 10 seconds.
+   3. Correct: Gain 3 Energy.
+   4. Incorrect: AI gains 1 Energy.
+   5. Player drags a "Token" card to the lane to deploy. AI automatically deploys its own tokens.
+* Tokens: Runner (2E), Shield (4E), Seeker (3E).
+Game Mode 3: "Void Climber" (Don't Look Down)
+* Concept: Vertical platformer. Answer questions to climb. "Void" rises from below.
+* UI (Polished):
+   * Side-scrolling view, locked on the player's Blitzicon.
+   * Overlay: Question/answers appear.
+   * The Void: A pulsing, menacing red div at the bottom.
+* Flow:
+   1. Question appears.
+   2. Correct: A new platform appears above. Player auto-jumps. Streak Bonus: Answer 3 in a row, get a "Safe Platform" (won't break).
+   3. Incorrect: Current platform shakes (framer-motion) and disappears. Player falls.
+   4. If player falls into the Void, isAlive: false.
+   5. Last player standing wins.
+* UX: Tense. tone.js heartbeat sound that gets faster and louder as the Void gets closer.
+6. DATABASE SCHEMA (FIRESTORE) - V1.0
+/users/{userId}
+ - email: string
+ - displayName: string
+ - role: string ("host" | "player")
+ - level: number (default: 1)
+ - xp: number (default: 0)
+ - blitzBits: number (default: 100)
+ - activeBlitzicon: string (ref: /blitzicons/{blitziconId})
+ - createdAt: timestamp
+ - (subcollection) /locker/{blitziconId}
+     - blitziconId: string
+     - acquiredAt: timestamp
+
+/blitzicons/{blitziconId}
+ - name: string
+ - rarity: string ("common" | "rare" | "epic" | "legendary")
+ - svgData: string (or imageUrl)
+ - unlockMethod: string ("shop" | "level" | "achievement")
+ - unlockValue: number (e.g., 10 for level 10)
+
+/questionSets/{setId}
+ - title: string
+ - coverImage: string (url from Firebase Storage)
+ - createdBy: string (ref: /users/{userId})
+ - isPublic: boolean (default: false)
+ - folderId: string (optional, ref: /users/{userId}/folders/{folderId})
+ - questions: [
+     {
+       questionText: string,
+       imageUrl: string (optional)
+       answers: [string, string, string, string],
+       correctAnswerIndex: number,
+       timeLimit: number
+     },
+     ...
+   ]
+
+/users/{userId}/folders/{folderId}
+ - name: string
+ - createdAt: timestamp
+
+/games/{gamePin}
+ - hostId: string (ref: /users/{userId})
+ - setId: string (ref: /questionSets/{setId})
+ - gameMode: string ("clicker", "tower", "void")
+ - gameState: string ("lobby", "active", "finished")
+ - createdAt: timestamp
+ - (subcollection) /players/{playerId}
+     - userId: string (optional, if logged in)
+     - nickname: string
+     - score: number
+     - isAlive: boolean (for Void Climber)
+     - gameData: object (e.g., { points, pointsPerSec } for Clicker)
+
+7. MASTER BUILD PLAN (STEP-BY-STEP EXECUTION)
+Agent, execute this plan in order. Do not skip steps.
+Phase 1: Project Setup
+1. Initialize: npx create-next-app@latest quizblitz --ts --tailwind --eslint
+2. Install Dependencies:
+   * npm install firebase
+   * npm install @radix-ui/react-icons framer-motion
+   * npm install zustand
+   * npm install tone
+   * npm install react-confetti
+   * npm install -D @types/node
+3. Install shadcn/ui:
+   * npx shadcn-ui@latest init
+   * npx shadcn-ui@latest add button input label card dialog toast progress-bar tabs avatar dropdown-menu slider
+4. Firebase Setup:
+   * Create lib/firebase.ts. Initialize db, auth, and storage.
+5. Environment: Create .env.local and add all NEXT_PUBLIC_FIREBASE_* variables. (You will ask me for these values).
+Phase 2: Core Auth & Player Systems
+1. Create: app/layout.tsx (Root layout, Toaster, Inter font).
+2. Create: components/auth/Login.tsx & components/auth/SignUp.tsx.
+3. Create: app/(auth)/login/page.tsx & app/(auth)/signup/page.tsx.
+4. Create: lib/hooks/useAuth.ts (manages auth state).
+5. Create: lib/hooks/useUser.ts (manages user doc data from Firestore).
+6. Create: components/ui/MainHeader.tsx (Shows "Login" or "Dashboard/Locker" buttons).
+7. Create: app/(player)/dashboard/page.tsx (Player Stats page).
+8. Logic: Implement XP-to-Level formula (lib/xp.ts).
+Phase 3: Host Experience (Dashboard & Studysets)
+1. Create: app/(host)/dashboard/page.tsx (Host Dashboard).
+2. Create: components/host/FolderSystem.tsx (Create/view folders).
+3. Create: components/host/StudysetList.tsx (Fetches and displays questionSets for user, filterable by folder).
+4. Create: app/(host)/create/page.tsx (Full-page Studyset Creator).
+   * Implement components/host/QuestionEditor.tsx.
+   * Implement components/host/ImportModal.tsx.
+   * Implement image upload to Firebase Storage.
+5. Create: app/(host)/discover/page.tsx (Shows all questionSets where isPublic == true).
+Phase 4: Core Game Loop (Lobby & Join)
+1. Create: app/page.tsx (Player Join page. Single Input for Game PIN).
+2. Create: app/api/join-game/route.ts (Checks if gamePin exists).
+3. Create: app/play/[gamePin]/page.tsx (Main player game route).
+   * Handles "Enter Nickname" (Dialog).
+   * Renders components/lobby/PlayerLobby.tsx (Waiting for host).
+   * Listens to gameState and renders the correct game component.
+4. Create: app/(host)/host/[gamePin]/page.tsx (Host Lobby).
+   * Shows PIN, QR code, and real-time player list from subcollection.
+   * "Start Game" button (updates gameState to "active").
+   * "Kick Player" button (deletes player from subcollection).
+Phase 5: Player Experience (Locker & Store)
+1. Create: app/(player)/locker/page.tsx (Grid of Blitzicons).
+   * Fetches from /blitzicons and /users/{userId}/locker.
+   * onClick sets activeBlitzicon in user doc.
+2. Create: app/(player)/store/page.tsx (Store page).
+   * "Buy Common Pack (100 BlitzBits)" button.
+   * Logic: app/api/buy-pack/route.ts (handles server-side logic for "opening" a pack and adding a random Blitzicon to the user's locker).
+Phase 6: Game Mode 1 - Clicker Conquest
+1. Create: components/game/clicker/ClickerGame.tsx.
+2. State: Zustand store for points, pointsPerSec, upgrades.
+3. Logic: Sync score to Firestore every 5s. Use tone.js for sounds. Use react-confetti for correct answers.
+Phase 7: Game Mode 2 - Tower Token
+1. Create: components/game/tower/TowerGame.tsx.
+2. Logic: Client-side requestAnimationFrame loop for troop movement.
+3. UI: Use SVGs for tokens. Questions in Dialog modal.
+Phase 8: Game Mode 3 - Void Climber
+1. Create: components/game/void/VoidClimberGame.tsx.
+2. Logic: Client-side requestAnimationFrame for void and player movement.
+3. Logic: Sync isAlive to Firestore. tone.js heartbeat.
+Phase 9: Deployment
+1. Firestore Rules: Implement security rules (user can only write to their own doc, host can only modify their own games, etc.).
+2. Final Check: Ensure all environment variables are set in Vercel.
+3. Deploy: Connect GitHub repo to Vercel.
+4. Test: Run a full game loop on the live production URL.
+8. AGENT: COMMENCE BUILD
+Agent, your directives are clear. The vision is set. You will now begin execution of Phase 1.
+Acknowledge this master directive and begin by generating the package.json file and the full npm install command list.
